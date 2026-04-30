@@ -1,0 +1,11 @@
+fastapi>=0.105.0
+uvicorn[standard]>=0.23.0
+sqlalchemy>=2.0.0
+pydantic>=2.8.0
+pydantic-settings>=2.8.0
+python-multipart>=0.0.6
+httpx>=0.26.0
+pillow>=10.0.0
+pytesseract>=0.3.12
+pdfplumber>=0.11.0
+python-docx>=0.8.11

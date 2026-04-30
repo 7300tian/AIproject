@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管理员 - API Key 管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>管理员 API Key 管理</h1>
+
+      <section class="box">
+        <h2>后端与管理员令牌</h2>
+        <label>后端服务地址</label>
+        <input id="backendUrl" type="text" placeholder="http://127.0.0.1:8000" />
+        <label>管理员令牌</label>
+        <input id="adminToken" type="text" placeholder="输入 x-admin-token" />
+      </section>
+
+      <section class="box">
+        <h2>创建新 API Key</h2>
+        <label>Key 所属人</label>
+        <input id="newOwner" type="text" placeholder="例如：测试用户" />
+        <label>初始配额</label>
+        <input id="newQuota" type="number" min="0" placeholder="默认为 5" />
+        <div class="row">
+          <button id="createKey">生成 API Key</button>
+          <button id="refreshKeys">刷新列表</button>
+        </div>
+        <pre id="createResult" class="output"></pre>
+      </section>
+
+      <section class="box">
+        <h2>当前 API Key 列表</h2>
+        <div id="keysContainer"></div>
+      </section>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

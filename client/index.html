@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 求职简历生成</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>AI 求职简历生成</h1>
+      <p class="subtitle">本地资料库编辑 + 招聘信息导入 + 针对性简历生成。</p>
+
+      <section class="box">
+        <h2>1. 基本设置</h2>
+        <label>后端服务地址</label>
+        <input id="backendUrl" type="text" placeholder="http://127.0.0.1:8000" />
+        <label>API Key</label>
+        <input id="apiKey" type="text" placeholder="输入你的 x-api-key" />
+      </section>
+
+      <section class="box">
+        <h2>2. 个人资料库</h2>
+        <div class="small-grid">
+          <div>
+            <label>姓名</label>
+            <input id="profileName" type="text" placeholder="张三" />
+          </div>
+          <div>
+            <label>当前职位</label>
+            <input id="profileTitle" type="text" placeholder="测试工程师" />
+          </div>
+          <div>
+            <label>邮箱</label>
+            <input id="profileEmail" type="email" placeholder="example@example.com" />
+          </div>
+          <div>
+            <label>电话</label>
+            <input id="profilePhone" type="text" placeholder="13800000000" />
+          </div>
+          <div>
+            <label>地点</label>
+            <input id="profileLocation" type="text" placeholder="南京" />
+          </div>
+        </div>
+        <label>个人简介</label>
+        <textarea id="profileSummary" rows="4" placeholder="简要说明你的核心优势、行业经验、求职方向。"></textarea>
+        <label>核心技能（逗号分隔）</label>
+        <input id="profileSkills" type="text" placeholder="测试、自动化、Python、性能分析" />
+        <div class="row">
+          <button id="saveProfile">保存资料</button>
+          <button id="loadProfile">加载资料</button>
+          <button id="clearProfile">清空资料</button>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>3. 资料库条目</h2>
+        <div class="section-row">
+          <div class="subbox">
+            <div class="section-header">
+              <h3>工作经历</h3>
+              <button id="addExperience" class="secondary">新增</button>
+            </div>
+            <div id="experienceList"></div>
+          </div>
+          <div class="subbox">
+            <div class="section-header">
+              <h3>项目经历</h3>
+              <button id="addProject" class="secondary">新增</button>
+            </div>
+            <div id="projectList"></div>
+          </div>
+          <div class="subbox">
+            <div class="section-header">
+              <h3>教育经历</h3>
+              <button id="addEducation" class="secondary">新增</button>
+            </div>
+            <div id="educationList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>4. 简历导入</h2>
+        <p>上传已有简历后自动识别出个人基本信息、技能、工作经历、项目和教育。</p>
+        <div class="row">
+          <input id="resumeFile" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" />
+          <button id="parseResume" class="secondary">识别并导入</button>
+        </div>
+        <pre id="parseResult" class="output"></pre>
+      </section>
+
+      <section class="box">
+        <h2>5. 招聘信息</h2>
+        <label>岗位名称</label>
+        <input id="jobTitle" type="text" placeholder="测试工程师" />
+        <label>岗位描述 / 要求</label>
+        <textarea id="jobDescription" rows="6" placeholder="粘贴招聘信息或使用截图识别"></textarea>
+        <div class="row">
+          <label class="file-label">
+            上传职位截图识别
+            <input id="ocrFile" type="file" accept="image/*" />
+          </label>
+        </div>
+      </section>
+
+      <section class="box actions">
+        <button id="generateResume">生成针对性简历</button>
+        <button id="clearAll">清空全部</button>
+      </section>
+
+      <section class="box">
+        <h2>生成结果</h2>
+        <pre id="resultText" class="output"></pre>
+      </section>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
